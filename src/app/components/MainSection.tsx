@@ -37,7 +37,7 @@ export default function FullPageChatLaunch() {
   });
 
   const onSubmit = (data: FormValues) => {
-    const whatsapp = new Whatsapp(data.phoneNumber, data.message || 'Hello!');
+    const whatsapp = new Whatsapp(data.phoneNumber, data.message || 'Hi');
     const url = whatsapp.getURL();
     setGeneratedURL(url);
     window.open(url, '_blank');
@@ -56,7 +56,7 @@ export default function FullPageChatLaunch() {
       </div>
 
       {/* Form Card */}
-      <div className='w-full max-w-lg bg-white dark:bg-gray-900 rounded-3xl shadow-2xl p-8'>
+      <div className='w-full max-w-lg bg-white/40 backdrop-blur-md rounded-xl shadow-2xl p-8'>
         <form className='flex flex-col gap-5' onSubmit={handleSubmit(onSubmit)}>
           {/* Phone Input */}
           <Controller
@@ -73,10 +73,10 @@ export default function FullPageChatLaunch() {
                   defaultCountry='in'
                   value={field.value}
                   onChange={field.onChange}
-                  inputClassName='w-full border rounded-xl px-4 py-3 text-gray-800 dark:text-gray-100 bg-gray-100 dark:bg-gray-800 focus:ring-2 focus:ring-green-400 transition focus:outline-none'
+                  inputClassName='w-full border border-white/60 rounded-xl px-4 py-5 text-gray-800 bg-white/70 focus:ring-2 focus:ring-green-400 transition focus:outline-none placeholder-gray-500'
                 />
                 {errors.phoneNumber && (
-                  <span className='text-red-500 text-sm mt-1'>
+                  <span className='text-red-600 text-sm mt-1'>
                     {errors.phoneNumber.message}
                   </span>
                 )}
@@ -89,14 +89,14 @@ export default function FullPageChatLaunch() {
             type='text'
             placeholder='Enter a message (optional)'
             {...register('message')}
-            className='w-full border rounded-xl px-4 py-3 text-gray-800 dark:text-gray-100 bg-gray-100 dark:bg-gray-800 focus:ring-2 focus:ring-green-400 transition focus:outline-none'
+            className='w-full border border-white/60 rounded-sm px-4 py-1 text-gray-800 bg-white focus:ring-2 focus:ring-green-400 transition focus:outline-none placeholder-gray-500'
           />
 
           {/* Submit Button */}
           <button
             disabled={isSubmitting}
             type='submit'
-            className='flex items-center justify-center gap-3 bg-gradient-to-r from-green-500 to-green-700 text-white font-bold rounded-xl h-12 px-6 text-lg hover:from-green-600 hover:to-green-800 transform hover:scale-105 transition-all shadow-lg disabled:cursor-not-allowed cursor-pointer'
+            className='flex items-center justify-center gap-3 bg-gradient-to-r from-green-500 to-green-700 text-white font-bold rounded-lg h-14 px-6 text-lg hover:from-green-600 hover:to-green-800 transform hover:scale-105 transition-all shadow-lg disabled:cursor-not-allowed'
           >
             <FaWhatsapp className='w-6 h-6' />
             Open WhatsApp
@@ -105,13 +105,13 @@ export default function FullPageChatLaunch() {
 
         {/* Generated URL */}
         {generatedURL && (
-          <div className='mt-6 p-5 border rounded-xl bg-gray-50 dark:bg-gray-800 text-center text-gray-700 dark:text-gray-200 break-words shadow-inner'>
+          <div className='mt-6 p-5 border border-white/60 rounded-xl bg-white/40 text-center text-gray-800 break-words shadow-inner backdrop-blur-md'>
             <p className='mb-2 font-medium'>Your WhatsApp link:</p>
             <a
               href={generatedURL}
               target='_blank'
               rel='noopener noreferrer'
-              className='text-green-600 underline break-all'
+              className='text-green-700 underline break-all'
             >
               {generatedURL}
             </a>
