@@ -3,7 +3,7 @@ class Whatsapp {
   public message?: string;
 
   constructor(phoneNumber: string, message?: string) {
-    this.phoneNumber = phoneNumber;
+    this.phoneNumber = phoneNumber.replace('+', '');
     if (message) {
       this.message = encodeURIComponent(message);
     }
